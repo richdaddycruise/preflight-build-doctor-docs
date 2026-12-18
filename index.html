@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Preflight Build &amp; Asset Doctor — Documentation Portal</title>
+<style>
+:root {
+  --bg: #0b1120;
+  --sidebar: #0f172a;
+  --panel: #111c33;
+  --border: #1e293b;
+  --text: #e2e8f0;
+  --muted: #94a3b8;
+  --accent: #38bdf8;
+  --ok: #34d399;
+  --warn: #fbbf24;
+  --err: #f87171;
+  --code-bg: #060b16;
+}
+body.light {
+  --bg: #f8fafc;
+  --sidebar: #ffffff;
+  --panel: #ffffff;
+  --border: #e2e8f0;
+  --text: #0f172a;
+  --muted: #475569;
+  --accent: #0284c7;
+  --code-bg: #f1f5f9;
+}
+html, body {
+  height: auto;
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+  line-height: 1.6;
+}
+* { box-sizing: border-box; }
+.layout {
+  display: grid;
+  grid-template-columns: 260px minmax(0, 1fr);
+  max-width: 1520px;
+  margin: 0 auto;
+}
+aside {
+  position: sticky;
+  top: 0;
+  align-self: start;
+  max-height: 100vh;
+  overflow-y: auto;
+  background: var(--sidebar);
+  border-right: 1px solid var(--border);
+  padding: 22px 18px;
+}
+.brand {
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--accent);
+  letter-spacing: -0.01em;
+}
+.brand-sub {
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 2px;
+  margin-bottom: 18px;
+}
+nav a {
+  display: block;
+  padding: 7px 10px;
+  margin-bottom: 3px;
+  border-radius: 7px;
+  color: var(--muted);
+  text-decoration: none;
+  font-size: 13.5px;
+  cursor: pointer;
+}
+nav a:hover, nav a.active {
+  background: rgba(56, 189, 248, 0.12);
+  color: var(--accent);
+}
+main {
+  padding: 32px 42px 80px;
+  min-width: 0;
+}
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 28px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--border);
+}
+.pill-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
+}
+.pill {
+  font-size: 12px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--panel);
+  color: var(--muted);
+}
+h1 { margin: 0; font-size: 28px; }
+h2 {
+  margin-top: 44px;
+  margin-bottom: 12px;
+  font-size: 21px;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 8px;
+}
+h3 { margin-top: 24px; margin-bottom: 8px; font-size: 16px; color: var(--accent); }
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 14px;
+  margin: 18px 0;
+}
+.card {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 16px;
+}
+.card strong { display: block; font-size: 14px; margin-bottom: 6px; }
+.card p { margin: 0; font-size: 13px; color: var(--muted); }
+pre {
+  background: var(--code-bg);
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  padding: 14px 16px;
+  overflow-x: auto;
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-size: 12.5px;
+  line-height: 1.5;
+}
+code {
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-size: 12.5px;
+  background: rgba(56, 189, 248, 0.10);
+  padding: 1px 5px;
+  border-radius: 4px;
+}
+pre code { background: none; padding: 0; }
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 14px 0;
+}
+input, select, button {
+  background: var(--panel);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 8px 12px;
+  font-size: 13px;
+}
+input[type="search"] { flex: 1; min-width: 240px; }
+button { cursor: pointer; }
+button:hover { border-color: var(--accent); }
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  overflow: hidden;
+  margin-top: 10px;
+}
+th, td {
+  text-align: left;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+  font-size: 13px;
+}
+th {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--muted);
+}
+.badge {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+}
+.b-err { background: rgba(248, 113, 113, 0.16); color: var(--err); }
+.b-warn { background: rgba(251, 191, 36, 0.16); color: var(--warn); }
+.b-info { background: rgba(56, 189, 248, 0.16); color: var(--accent); }
+.b-fix { background: rgba(52, 211, 153, 0.16); color: var(--ok); }
+details {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  padding: 12px 16px;
+  margin-bottom: 10px;
+}
+summary { font-weight: 600; cursor: pointer; }
+details p { margin: 8px 0 0; color: var(--muted); font-size: 13.5px; }
+@media (max-width: 880px) {
+  .layout { grid-template-columns: 1fr; }
+  aside { position: static; max-height: none; border-right: none; border-bottom: 1px solid var(--border); }
+  main { padding: 20px; }
+}
+</style>
+</head>
+<body>
+<div class="layout">
+  <aside id="sidebar">
+    <div class="brand">Preflight Build &amp; Asset Doctor</div>
+    <div class="brand-sub">v1.0.0 &bull; Pure UE5 Editor Plugin</div>
+    <nav id="nav-links">
+      <a data-target="quickstart" class="active">1. Quick Start</a>
+      <a data-target="ui-guide">2. Slate Editor Dashboard</a>
+      <a data-target="ignore-config">3. Settings &amp; .preflightignore</a>
+      <a data-target="rules-ref">4. Complete 42-Rule Reference</a>
+      <a data-target="cicd">5. Headless CI/CD &amp; SARIF</a>
+      <a data-target="faq">6. Troubleshooting FAQ</a>
+    </nav>
+    <div style="margin-top:20px;">
+      <button type="button" style="width:100%;" onclick="document.body.classList.toggle('light')">Toggle Dark / Light</button>
+    </div>
+  </aside>
+
+  <main>
+    <div class="topbar">
+      <div>
+        <h1>Preflight Build &amp; Asset Doctor</h1>
+        <div class="pill-row">
+          <span class="pill">UE 5.4 / 5.5 / 5.6 / 5.7 / 5.8 / 5.9</span>
+          <span class="pill">100% Editor-Only (Zero Runtime Footprint)</span>
+          <span class="pill">42 Static Audit Rules</span>
+          <span class="pill">Undoable Auto-Fix Engine</span>
+          <span class="pill">HTML / JSON / SARIF 2.1.0</span>
+        </div>
+      </div>
+    </div>
+
+    <section id="quickstart">
+      <h2>1. Quick Start</h2>
+      <p><strong>Preflight Build &amp; Asset Doctor</strong> catches broken cook references, Blueprint performance traps, VRAM-bloating textures, duplicate DataTable keys, level hazards, and naming drift <em>before</em> you burn an hour on a failed UAT cook.</p>
+      <div class="card-grid">
+        <div class="card">
+          <strong>Zero Runtime Impact</strong>
+          <p>Pure <code>Editor</code> module only. Never ships in packaged game binaries and adds zero bytes to your cooked build.</p>
+        </div>
+        <div class="card">
+          <strong>42 Production Rules</strong>
+          <p>Covers Packaging, Blueprint, Graphics, Data, Level, and Hygiene with deterministic Health Score telemetry.</p>
+        </div>
+        <div class="card">
+          <strong>Safe Undoable Auto-Fix</strong>
+          <p>Batch-repair redirectors, texture streaming/mips/sRGB, unused Actor Tick, empty folders, duplicates, and naming prefixes with Ctrl+Z support.</p>
+        </div>
+        <div class="card">
+          <strong>CI/CD Ready Commandlet</strong>
+          <p>Run <code>-run=PreflightAudit</code> headlessly under <code>-NullRHI</code> and publish SARIF 2.1.0 directly to GitHub Code Scanning.</p>
+        </div>
+      </div>
+      <h3>Installation (60 Seconds)</h3>
+      <ol>
+        <li>Install <strong>Preflight Build &amp; Asset Doctor</strong> from Fab via Epic Games Launcher, or copy the <code>PreflightBuildDoctor</code> folder into <code>&lt;YourProject&gt;/Plugins/PreflightBuildDoctor</code>.</li>
+        <li>Open your UE5 project and verify <strong>Edit &rarr; Plugins &rarr; Preflight Build &amp; Asset Doctor</strong> is enabled.</li>
+        <li>Launch the dashboard via <strong>Tools &rarr; Preflight Build &amp; Asset Doctor</strong>, or right-click any folder/asset in the Content Browser and choose <strong>Run Preflight Audit Here</strong>.</li>
+      </ol>
+    </section>
+
+    <section id="ui-guide">
+      <h2>2. Slate Editor Dashboard</h2>
+      <ul>
+        <li><strong>Scan Profiles:</strong> Switch between <code>QuickPreCommit</code> (fast metadata/package checks), <code>FullPackagePreflight</code> (all 42 rules), and <code>StrictStudioCI</code> (full pre-shipping gate).</li>
+        <li><strong>KPI Health Header:</strong> Live 0&ndash;100 Health Score, Error / Warning / Info counts, Auto-Fixable count, total scanned assets, and scan duration.</li>
+        <li><strong>Interactive Findings Table:</strong> Filter by category tabs, severity toggles, or live substring search, and click any column header to sort Ascending/Descending. Double-click any row to sync in Content Browser, focus placed Level Actors in the viewport, or open assets immediately.</li>
+        <li><strong>Context Menu &amp; Batch Auto-Fix:</strong> Right-click any finding to Sync, Open, Apply Auto-Fix, or append a rule suppression directly into <code>.preflightignore</code>. Use <strong>Batch Auto-Fix Visible</strong> to fix all currently filtered auto-fixable items inside a single undoable transaction.</li>
+        <li><strong>One-Click Report Exports:</strong> Save self-contained interactive <strong>HTML</strong>, schema-versioned <strong>JSON</strong>, or OASIS <strong>SARIF 2.1.0</strong> reports.</li>
+      </ul>
+    </section>
+
+    <section id="ignore-config">
+      <h2>3. Project Settings &amp; Suppression Files</h2>
+      <p>Configure team-wide budgets under <strong>Project Settings &rarr; Plugins &rarr; Preflight Build &amp; Asset Doctor</strong> (stored in <code>Config/DefaultEditor.ini</code>): Max Texture Size, Max Asset Disk MB, Max Hard-Reference Chain MB, Naming Prefix Map, Allowed Root Folders, DataTable Unique Key Columns, and Disabled Rule IDs.</p>
+      <h3>.preflightignore Syntax (Project Root)</h3>
+      <pre><code># Ignore entire scratch/prototype folders for all rules
+/Game/Prototypes/*
+/Game/Developers/*
+
+# Suppress a specific rule on matching paths (supports * and ? wildcards)
+PBD-GFX-001:/Game/UI/Icons/* # HUD icons intentionally NPOT
+PBD-ORG-001:/Game/ThirdParty/* # Keep vendor naming untouched</code></pre>
+      <h3>PreflightIgnore.json Syntax (Alternative Structured Format)</h3>
+      <pre><code>{
+  "ignorePaths": [ "/Game/Sandbox/*" ],
+  "suppressions": [
+    { "ruleId": "PBD-DATA-004", "path": "/Game/DebugUI/*", "reason": "Internal debug overlay" }
+  ]
+}</code></pre>
+    </section>
+
+    <section id="rules-ref">
+      <h2>4. Complete 42-Rule Reference</h2>
+      <div class="controls">
+        <input id="ruleSearch" type="search" placeholder="Search rule ID, name, category, or remediation..." oninput="filterRules()">
+        <select id="catFilter" onchange="filterRules()">
+          <option value="">All Categories (42)</option>
+          <option value="Packaging">Packaging (8)</option>
+          <option value="Blueprint">Blueprint (8)</option>
+          <option value="Graphics">Graphics (8)</option>
+          <option value="Data">Data (6)</option>
+          <option value="Level">Level (6)</option>
+          <option value="Hygiene">Hygiene (6)</option>
+        </select>
+        <select id="fixFilter" onchange="filterRules()">
+          <option value="">All Fix Modes</option>
+          <option value="Yes">Auto-Fix Supported</option>
+          <option value="No">Manual Remediation</option>
+        </select>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th style="width:120px;">Rule ID</th>
+            <th style="width:95px;">Category</th>
+            <th style="width:85px;">Severity</th>
+            <th style="width:85px;">Auto-Fix</th>
+            <th>Audit Scope &amp; Recommended Remediation</th>
+          </tr>
+        </thead>
+        <tbody id="rulesTableBody"></tbody>
+      </table>
+    </section>
+
+    <section id="cicd">
+      <h2>5. Headless CI/CD Commandlet &amp; Pipelines</h2>
+      <p>Run headless static audits on build agents without a GPU using <code>-NullRHI</code>. Optional scope flags include <code>-Path=/Game/Maps</code> (or <code>-Paths=/Game/Maps;/Game/UI</code>) and <code>-Rule=PBD-PKG-001</code> (or <code>-Rules=PBD-PKG-001,PBD-BP-004</code>). Exit codes are deterministic: <code>0</code> = Pass, <code>1</code> = Findings met/exceeded <code>-FailOn</code> threshold, <code>2</code> = Invalid arguments or export failure.</p>
+      <pre><code>UnrealEditor-Cmd.exe "C:\Workspace\MyGame.uproject" ^
+  -run=PreflightAudit ^
+  -Profile=StrictStudioCI ^
+  -FailOn=Error ^
+  -ExportHtml=Saved/Preflight/report.html ^
+  -ExportJson=Saved/Preflight/report.json ^
+  -ExportSarif=Saved/Preflight/report.sarif ^
+  -NullRHI -unattended -nop4 -nosplash</code></pre>
+
+      <h3>GitHub Actions Workflow (with Native SARIF Code Scanning Upload)</h3>
+      <pre><code>name: UE5 Preflight Asset Gate
+on: [pull_request, workflow_dispatch]
+
+jobs:
+  preflight-audit:
+    runs-on: [self-hosted, windows, ue5]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run Preflight Build &amp; Asset Doctor
+        shell: pwsh
+        run: |
+          &amp; "$env:UE5_ROOT\Engine\Binaries\Win64\UnrealEditor-Cmd.exe" `
+            "$env:GITHUB_WORKSPACE\MyGame.uproject" `
+            -run=PreflightAudit -Profile=StrictStudioCI -FailOn=Error `
+            -ExportHtml=Saved/Preflight/report.html `
+            -ExportJson=Saved/Preflight/report.json `
+            -ExportSarif=Saved/Preflight/report.sarif `
+            -NullRHI -unattended -nop4 -nosplash
+      - name: Upload SARIF to GitHub Code Scanning
+        if: always()
+        uses: github/codeql-action/upload-sarif@v3
+        with:
+          sarif_file: Saved/Preflight/report.sarif
+      - name: Archive HTML &amp; JSON Reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: preflight-reports
+          path: Saved/Preflight/</code></pre>
+
+      <h3>Jenkins Declarative Pipeline</h3>
+      <pre><code>pipeline {
+  agent { label 'ue5-windows' }
+  stages {
+    stage('Preflight Audit') {
+      steps {
+        bat '''
+          "%UE5_ROOT%\\Engine\\Binaries\\Win64\\UnrealEditor-Cmd.exe" "%WORKSPACE%\\MyGame.uproject" ^
+            -run=PreflightAudit -Profile=StrictStudioCI -FailOn=Error ^
+            -ExportHtml=Saved/Preflight/report.html ^
+            -ExportJson=Saved/Preflight/report.json ^
+            -ExportSarif=Saved/Preflight/report.sarif ^
+            -NullRHI -unattended -nop4 -nosplash
+        '''
+      }
+      post {
+        always {
+          archiveArtifacts artifacts: 'Saved/Preflight/*', allowEmptyArchive: true
+        }
+      }
+    }
+  }
+}</code></pre>
+    </section>
+
+    <section id="faq">
+      <h2>6. Troubleshooting FAQ</h2>
+      <details>
+        <summary>Does Preflight Build &amp; Asset Doctor add anything to my packaged shipping game?</summary>
+        <p>No. Both <code>PreflightBuildDoctor</code> and <code>PreflightBuildDoctorTests</code> are declared with <code>"Type": "Editor"</code> in <code>PreflightBuildDoctor.uplugin</code>. Unreal Build Tool completely omits them from Shipping, Development, and Test game targets.</p>
+      </details>
+      <details>
+        <summary>Can I undo a Batch Auto-Fix if I change my mind?</summary>
+        <p>Yes. Asset property edits, Actor Tick toggles, duplicate actor removals, and texture adjustments run inside an Editor <code>FScopedTransaction</code>. Press <strong>Ctrl+Z</strong> to undo, or revert unmodified packages before saving. Redirector fixups and empty folder deletions modify files directly on disk, so commit or shelve in Perforce/Git beforehand.</p>
+      </details>
+      <details>
+        <summary>Why did Level rules (PBD-LVL-001..005) only audit my currently open map?</summary>
+        <p>To prevent memory spikes and World Partition streaming assertions in large projects, world-actor rules audit the active Editor World (including all loaded streaming sublevels) plus any already-loaded <code>UWorld</code> packages in scope. LevelSequence bindings (<code>PBD-LVL-006</code>) scan all scoped LevelSequence assets across the project.</p>
+      </details>
+      <details>
+        <summary>How do I disable a rule studio-wide or exclude third-party Marketplace packs?</summary>
+        <p>Add third-party folders such as <code>/Game/ThirdParty/*</code> to <code>.preflightignore</code> in your project root, or add specific Rule IDs (e.g. <code>PBD-ORG-001</code>) to <code>DisabledRuleIds</code> in Project Settings &rarr; Plugins &rarr; Preflight Build &amp; Asset Doctor.</p>
+      </details>
+    </section>
+  </main>
+</div>
+
+<script>
+var RULES = [
+  ["PBD-PKG-001","Packaging","Warning","Yes","Orphan Asset Redirectors","Detects lingering UObjectRedirector assets left behind after moves/renames.","Run Fix Up Redirectors or apply one-click Auto-Fix."],
+  ["PBD-PKG-002","Packaging","Error","No",".uproject / .uplugin Descriptor Integrity","Audits .uproject and project .uplugin JSON files for phantom C++ modules, duplicates, and malformed plugin entries.","Remove stale module references or restore missing Source/<Module>/<Module>.Build.cs."],
+  ["PBD-PKG-003","Packaging","Error","No","Primary Asset Manager Directory Sanity","Validates PrimaryAssetTypesToScan in DefaultGame.ini for missing directories and overlapping roots.","Update Project Settings -> Asset Manager directories."],
+  ["PBD-PKG-004","Packaging","Error","No","Broken Soft Object Paths","Inspects UDataAsset and UDataTable assets for FSoftObjectPath / TSoftObjectPtr / TSoftClassPtr targeting missing assets.","Reassign or clear broken soft references before cooking."],
+  ["PBD-PKG-005","Packaging","Error","No","Editor-Only Asset Reference in Runtime Content","Detects /Game runtime packages holding hard dependencies on /Engine/Editor*, UnrealEd, or Blutility.","Replace Editor-only references with runtime-safe /Game or /Engine assets."],
+  ["PBD-PKG-006","Packaging","Info","Yes","Empty Content Directories","Detects empty directories under Content/ on disk.","Delete empty directories manually or via Auto-Fix."],
+  ["PBD-PKG-007","Packaging","Error","No","Windows MAX_PATH & Illegal Filename Characters","Flags paths exceeding MaxWindowsPathLength (default 200) or using illegal/reserved Windows characters.","Shorten folder hierarchy or rename offending files."],
+  ["PBD-PKG-008","Packaging","Error","No","Cook Maps & Directories INI Sanity","Audits DefaultGame.ini MapsToCook, DirectoriesToAlwaysCook, and DefaultEngine.ini GameDefaultMap.","Fix missing map or directory entries in Packaging & Maps settings."],
+
+  ["PBD-BP-001","Blueprint","Error","No","Blueprint Compile Errors & Dirty Status","Identifies Blueprints in BS_Error, BS_UpToDateWithWarnings, or BS_Dirty states.","Resolve compiler errors, recompile cleanly, and save."],
+  ["PBD-BP-002","Blueprint","Error","No","Synchronous Blocking Load Nodes","Detects LoadAsset_Blocking and LoadClassAsset_Blocking calls inside Blueprint graphs.","Replace synchronous loads with Async Load Asset / Class nodes."],
+  ["PBD-BP-003","Blueprint","Warning","No","Heavy Hard-Reference Chain Budget","Computes transitive hard-reference disk footprint via AssetRegistry against MaxHardRefChainMB.","Break transitive hard references using Soft References or Blueprint Interfaces."],
+  ["PBD-BP-004","Blueprint","Error","No","Circular Hard Dependency Cycles","Runs 3-color DFS over the AssetRegistry hard-dependency graph to find circular package cycles.","Decouple circular references with Interfaces, Gameplay Tags, or Soft Pointers."],
+  ["PBD-BP-005","Blueprint","Warning","Yes","Unused Actor Tick Enabled by Default","Detects Actor Blueprints with bStartWithTickEnabled=true and no connected ReceiveTick logic.","Disable Start with Tick Enabled in Class Defaults or apply Auto-Fix."],
+  ["PBD-BP-006","Blueprint","Warning","No","Production PrintString / GetAllActorsOfClass Audit","Flags connected PrintString, PrintText, and GetAllActorsOfClass/Interface/Tag nodes.","Remove debug prints and replace GetAllActorsOfClass with cached subsystem registries."],
+  ["PBD-BP-007","Blueprint","Info","No","Orphaned Exec Nodes & Unused Blueprint Variables","Finds disconnected dead executable nodes and unused non-exposed private Blueprint variables.","Delete dead nodes and unused variables to slim bytecode."],
+  ["PBD-BP-008","Blueprint","Error","No","Broken Struct, Interface & Orphaned Pins","Detects orphaned pins or null Struct/Interface pin types across all Blueprint graphs.","Refresh affected nodes, repair pin types, and recompile."],
+
+  ["PBD-GFX-001","Graphics","Warning","No","Non-Power-of-Two (NPOT) Non-UI Textures","Detects non-UI Texture2D assets whose dimensions are not powers of two.","Resize source image to power-of-two dimensions or assign TEXTUREGROUP_UI."],
+  ["PBD-GFX-002","Graphics","Warning","Yes","Oversized Textures & NeverStream VRAM Bloat","Flags >=2K textures with NeverStream=true and uncapped >=4K textures.","Disable NeverStream (Auto-Fix) and configure MaxTextureSize / LOD groups."],
+  ["PBD-GFX-003","Graphics","Warning","Yes","Missing MipMaps on World/Character Textures","Detects 3D World/Character/Weapon/Vehicle textures set to TMGS_NoMipmaps.","Restore MipGenSettings to FromTextureGroup (Auto-Fix)."],
+  ["PBD-GFX-004","Graphics","Warning","Yes","Normal/Mask Compression & sRGB Mismatch","Catches Normal maps not using TC_Normalmap/linear and ORM/Mask maps with sRGB=true.","Set TC_Normalmap or TC_Masks with sRGB=false (Auto-Fix)."],
+  ["PBD-GFX-005","Graphics","Warning","No","StaticMesh Missing Collision or LODs","Flags StaticMeshes lacking collision geometry or high-poly non-Nanite meshes with only 1 LOD.","Generate collision primitives and auto-LODs, or enable Nanite."],
+  ["PBD-GFX-006","Graphics","Error","No","Material Compile Errors & Texture Sampler Budget","Checks shader compile errors and texture sampler expression counts exceeding MaxMaterialTextureSamplers.","Fix shader errors and use Shared: Wrap samplers or channel-packed masks."],
+  ["PBD-GFX-007","Graphics","Warning","No","MaterialInstance Broken Parent & Stale Overrides","Detects null parent materials and stale scalar/vector/texture overrides not present on base Material.","Assign valid Parent material and purge stale parameter overrides."],
+  ["PBD-GFX-008","Graphics","Warning","No","SkeletalMesh Missing Skeleton or PhysicsAsset","Checks USkeletalMesh assets for missing Skeleton (Error) or missing PhysicsAsset (Warning).","Assign valid Skeleton and PhysicsAsset in Skeletal Mesh Editor."],
+
+  ["PBD-DATA-001","Data","Error","No","DataTable Integrity & Broken RowHandles","Detects null RowStruct, empty tables, and broken FDataTableRowHandle targets.","Reassign RowStruct and repair broken DataTableRowHandle references."],
+  ["PBD-DATA-002","Data","Error","No","Duplicate Unique Key Values in DataTables","Audits configured unique key columns (ID, Key, RowId, ItemId, Code) for duplicates across rows.","Assign unique key values to each row to prevent lookup collisions."],
+  ["PBD-DATA-003","Data","Error","No","Broken or Unregistered GameplayTags","Validates FGameplayTag & FGameplayTagContainer properties against UGameplayTagsManager.","Register missing tags in Project Settings -> GameplayTags or update assets."],
+  ["PBD-DATA-004","Data","Warning","No","Non-Localized / CultureInvariant FText in UMG","Finds TextBlock & RichTextBlock widgets with CultureInvariant or unkeyed FText strings.","Enable localization or bind strings to a StringTable."],
+  ["PBD-DATA-005","Data","Warning","No","Large Unstreamed SoundWaves & Missing SoundClass","Flags huge ForceInline/RetainOnLoad SoundWaves over budget and missing SoundClass.","Switch large audio to LoadOnDemand/PrimeOnLoad and assign a SoundClass."],
+  ["PBD-DATA-006","Data","Warning","No","Empty Soft/Hard Object References in DataAssets","Detects null or broken elements inside UDataAsset object/soft-object reference arrays.","Populate or remove null array entries in the DataAsset."],
+
+  ["PBD-LVL-001","Level","Warning","No","Level Lighting & KillZ Sanity Check","Audits loaded worlds for unbuilt static lighting, disabled world bounds checks, and unsafe KillZ.","Rebuild lighting (or enable ForceNoPrecomputedLighting) and verify KillZ."],
+  ["PBD-LVL-002","Level","Warning","No","Excessive Shadow-Casting Movable Lights","Counts Movable shadow-casting ULightComponents against MaxMovableShadowLightsPerLevel.","Disable CastShadows on minor accent lights or convert to Stationary/Static."],
+  ["PBD-LVL-003","Level","Warning","No","Actors with Null StaticMesh / SkeletalMesh Components","Finds level actors whose StaticMeshComponent or SkeletalMeshComponent has a null mesh asset.","Assign valid mesh assets or delete empty placeholder actors."],
+  ["PBD-LVL-004","Level","Warning","Yes","Duplicate Overlapping StaticMeshActors","Detects copy-pasted StaticMeshActors occupying identical transform & mesh.","Delete duplicate actors manually or apply undoable Auto-Fix."],
+  ["PBD-LVL-005","Level","Warning","No","World Partition & HLOD Layer Configuration","Checks that World Partition levels assign a Default HLOD Layer.","Configure Default HLOD Layer in World Settings and build HLODs."],
+  ["PBD-LVL-006","Level","Warning","No","LevelSequence Stale & Empty Bindings","Checks ULevelSequence playback range, orphaned binding GUIDs, and zero-track bindings.","Clean up stale/empty bindings in Sequencer."],
+
+  ["PBD-ORG-001","Hygiene","Info","Yes","Epic Asset Naming Prefix Convention","Validates asset names against the configurable studio/Epic prefix map (T_, M_, MI_, BP_, SM_, etc.).","Rename asset with the required prefix (Auto-Fix via IAssetTools)."],
+  ["PBD-ORG-002","Hygiene","Info","No","Unreferenced Orphan Assets","Performs BFS reachability scan from level (.umap) and PrimaryAsset roots to flag orphans.","Archive/delete unused assets or register dynamic roots in Asset Manager."],
+  ["PBD-ORG-003","Hygiene","Warning","No","Single Asset Disk Size Outlier","Flags any single .uasset/.umap exceeding MaxAssetDiskSizeMB.","Reduce source texture resolution, mesh density, or audio size."],
+  ["PBD-ORG-004","Hygiene","Warning","No","Spaces & Non-ASCII Characters in Asset Paths","Detects whitespace or non-ASCII Unicode characters in asset/folder paths.","Rename assets/folders to pure ASCII alphanumeric + underscores."],
+  ["PBD-ORG-005","Hygiene","Warning","No","Unsaved Dirty Packages in Editor","Reports unsaved in-memory content and world packages before cooking.","Save All (Ctrl+Shift+S) prior to cooking or committing."],
+  ["PBD-ORG-006","Hygiene","Warning","No","UMG Deep Nesting, Tick & Volatile RetainerBox Audit","Flags deep WidgetTrees (>MaxWidgetTreeDepth), active UMG Event Tick, and per-frame RetainerBoxes.","Flatten widget hierarchy, use event-driven updates, and enable Render on Invalidation."]
+];
+
+function escHtml(s) {
+  return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+}
+function renderRules() {
+  var q = (document.getElementById('ruleSearch').value || '').toLowerCase();
+  var cat = document.getElementById('catFilter').value;
+  var fix = document.getElementById('fixFilter').value;
+  var tbody = document.getElementById('rulesTableBody');
+  var html = '';
+  for (var i = 0; i < RULES.length; i++) {
+    var r = RULES[i];
+    if (cat && r[1] !== cat) continue;
+    if (fix && r[3] !== fix) continue;
+    var hay = (r[0] + ' ' + r[1] + ' ' + r[4] + ' ' + r[5] + ' ' + r[6]).toLowerCase();
+    if (q && hay.indexOf(q) === -1) continue;
+    var sevCls = r[2] === 'Error' ? 'b-err' : (r[2] === 'Warning' ? 'b-warn' : 'b-info');
+    var fixHtml = r[3] === 'Yes' ? '<span class="badge b-fix">Auto-Fix</span>' : '<span style="color:var(--muted);">Manual</span>';
+    html += '<tr>'
+      + '<td><code>' + escHtml(r[0]) + '</code></td>'
+      + '<td>' + escHtml(r[1]) + '</td>'
+      + '<td><span class="badge ' + sevCls + '">' + escHtml(r[2]) + '</span></td>'
+      + '<td>' + fixHtml + '</td>'
+      + '<td><strong>' + escHtml(r[4]) + '</strong><div style="color:var(--muted);margin-top:2px;">' + escHtml(r[5]) + '</div><div style="color:var(--ok);font-size:12px;margin-top:4px;">Fix: ' + escHtml(r[6]) + '</div></td>'
+      + '</tr>';
+  }
+  tbody.innerHTML = html;
+}
+function filterRules() { renderRules(); }
+renderRules();
+
+// Safe click navigation (explicit window.scrollTo; never calls scrollIntoView in scroll handlers)
+var navLinks = document.querySelectorAll('#nav-links a');
+for (var j = 0; j < navLinks.length; j++) {
+  navLinks[j].addEventListener('click', function(ev) {
+    ev.preventDefault();
+    var targetId = this.getAttribute('data-target');
+    var el = document.getElementById(targetId);
+    if (el) {
+      var top = el.getBoundingClientRect().top + window.pageYOffset - 16;
+      window.scrollTo({ top: top, behavior: 'smooth' });
+      for (var k = 0; k < navLinks.length; k++) navLinks[k].classList.remove('active');
+      this.classList.add('active');
+    }
+  });
+}
+</script>
+</body>
+</html>
