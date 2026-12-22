@@ -416,7 +416,7 @@ jobs:
       </details>
       <details>
         <summary>Can I undo a Batch Auto-Fix if I change my mind?</summary>
-        <p>Yes. Asset property edits, Actor Tick toggles, duplicate actor removals, and texture adjustments run inside an Editor <code>FScopedTransaction</code>. Press <strong>Ctrl+Z</strong> to undo, or revert unmodified packages before saving. Redirector fixups and empty folder deletions modify files directly on disk, so commit or shelve in Perforce/Git beforehand.</p>
+        <p>Yes. Asset property edits, Actor Tick toggles, duplicate actor removals, and texture adjustments run inside a single outer Editor <code>FScopedTransaction</code> &mdash; press <strong>Ctrl+Z</strong> to undo them together, or revert unmodified packages before saving. Disk-level operations (redirector fixups, asset prefix renames, and empty folder deletions) run first outside the undo transaction so package cleanup never purges undo history; commit or shelve in Perforce/Git beforehand.</p>
       </details>
       <details>
         <summary>Why did Level rules (PBD-LVL-001..005) only audit my currently open map?</summary>
@@ -478,7 +478,7 @@ var RULES = [
   ["PBD-ORG-003","Hygiene","Warning","No","Single Asset Disk Size Outlier","Flags any single .uasset/.umap exceeding MaxAssetDiskSizeMB.","Reduce source texture resolution, mesh density, or audio size."],
   ["PBD-ORG-004","Hygiene","Warning","No","Spaces & Non-ASCII Characters in Asset Paths","Detects whitespace or non-ASCII Unicode characters in asset/folder paths.","Rename assets/folders to pure ASCII alphanumeric + underscores."],
   ["PBD-ORG-005","Hygiene","Warning","No","Unsaved Dirty Packages in Editor","Reports unsaved in-memory content and world packages before cooking.","Save All (Ctrl+Shift+S) prior to cooking or committing."],
-  ["PBD-ORG-006","Hygiene","Warning","No","UMG Deep Nesting, Tick & Volatile RetainerBox Audit","Flags deep WidgetTrees (>MaxWidgetTreeDepth), active UMG Event Tick, and per-frame RetainerBoxes.","Flatten widget hierarchy, use event-driven updates, and enable Render on Invalidation."]
+  ["PBD-ORG-006","Hygiene","Warning","No","UMG Deep Nesting, Tick & Volatile RetainerBox Audit","Flags deep WidgetTrees (>MaxWidgetTreeDepth), active UMG Event Tick, and per-frame RetainerBoxes.","Flatten widget hierarchy, use event-driven updates, and disable Render on Phase (or increase PhaseCount)."]
 ];
 
 function escHtml(s) {
